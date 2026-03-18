@@ -11,8 +11,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.taplamweb.domain.Product;
 import com.taplamweb.service.ProductService;
 
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.web.bind.annotation.RequestParam;
 
+@Slf4j(topic = "HOME-PAGE-CONTROLLER")
 @Controller
 public class HomePageController {
     private final ProductService productService;
