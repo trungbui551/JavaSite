@@ -14,8 +14,11 @@ import com.taplamweb.domain.User;
 import com.taplamweb.service.ChatService;
 import com.taplamweb.service.UserService;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Controller
-public class UsercChatController {
+@Slf4j(topic = "USERCHAT-CONTROLLER")
+public class UserChatController {
 
     ChatMessage chatMessage;
     @Autowired
@@ -33,9 +36,9 @@ public class UsercChatController {
         // Tìm tất cả admin users trong database và gửi tin nhắn tới họ
         List<User> allUsers = userService.getAllUsers();
         List<User> adminUsers = allUsers.stream()
-            .filter(u -> u.getRole() != null && "ADMIN".equalsIgnoreCase(u.getRole().getName()))
-            .collect(Collectors.toList());
-        
+                .filter(u -> u.getRole() != null && "ADMIN".equalsIgnoreCase(u.getRole().getName()))
+                .collect(Collectors.toList());
+
         if (!adminUsers.isEmpty()) {
             // Gửi tin nhắn tới TẤT CẢ admin users
             for (User adminUser : adminUsers) {
