@@ -41,38 +41,40 @@
                                         style="top: -5px; left: 15px; height: 20px; min-width: 20px;">${sessionScope.sum}</span>
                                 </a>
                                 <div class="dropdown my-auto">
-                                    <a href="#" class="dropdown" role="button" id="dropdownMenuLink"
+                                    <a href="#" class="dropdown-toggle nav-link p-0" role="button" id="dropdownMenuLink"
                                         data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="fas fa-user fa-2x"></i>
+                                        <i class="fas fa-user fa-2x text-primary"></i>
                                     </a>
 
-                                    <ul class="dropdown-menu  dropdown-menu-lg-end p-4"
-                                        style="min-width: 250px; max-width: 90vw;" aria-labelledby="dropdownMenuLink">
-                                        <li class="d-flex align-items-center flex-column" style="width: 100%;">
-                                            <img style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden;"
-                                                src="/images/avatar/${sessionScope.images}" />
-                                            <div class="text-center my-3">
+                                    <ul class="dropdown-menu dropdown-menu-end p-3 shadow border-0"
+                                        style="min-width: 220px;" aria-labelledby="dropdownMenuLink">
+                                        <li class="d-flex flex-column align-items-center border-bottom pb-3 mb-2">
+                                            <img style="width: 70px; height: 70px; object-fit: cover;"
+                                                class="rounded-circle shadow-sm"
+                                                src="/images/avatar/${sessionScope.images}" alt="Avatar" />
+                                            <div class="text-center mt-2 fw-bold text-dark">
                                                 <c:out value="${sessionScope.fullname}" />
-
                                             </div>
                                         </li>
-
-                                        <li><a class="dropdown-item" href="/client/update/${sessionScope.id}">Quản lý
-                                                tài
-                                                khoản</a></li>
-                                        <li><a class="dropdown-item" href="/client/history/${sessionScope.id}">Lịch sử
-                                                mua hàng</a></li>
+                                        <li><a class="dropdown-item py-2" href="/client/update/${sessionScope.id}"><i
+                                                    class="fas fa-id-card me-2 text-muted"></i> Quản lý tài khoản</a>
+                                        </li>
+                                        <li><a class="dropdown-item py-2" href="/client/history/${sessionScope.id}"><i
+                                                    class="fas fa-shopping-cart me-2 text-muted"></i> Lịch sử mua
+                                                hàng</a></li>
                                         <li>
                                             <hr class="dropdown-divider">
                                         </li>
                                         <li>
-                                            <form method="post" action="/logout">
+                                            <form method="post" action="/logout" class="m-0">
                                                 <input type="hidden" name="${_csrf.parameterName}"
                                                     value="${_csrf.token}" />
-                                                <button class="dropdown-item">Đăng xuất</button>
+                                                <button class="dropdown-item text-danger py-2 fw-bold"><i
+                                                        class="fas fa-sign-out-alt me-2"></i> Đăng xuất</button>
                                             </form>
                                         </li>
                                     </ul>
+                                </div>
                             </c:if>
                             <c:if test="${empty pageContext.request.userPrincipal}">
                                 <a href="/login" class="position-relative me-4 my-auto">Đăng Nhập</a>

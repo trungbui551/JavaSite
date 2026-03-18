@@ -1,109 +1,79 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-        <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-            <html lang="en">
+        <!DOCTYPE html>
+        <html lang="vi">
 
-            <head>
-                <meta charset="UTF-8">
-                <title>Đăng nhập</title>
-                <style>
-                    body {
-                        margin: 0;
-                        padding: 0;
-                        font-family: Arial, sans-serif;
-                        background: linear-gradient(to right, #667eea, #764ba2);
-                        height: 100vh;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    }
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Đăng nhập - LapTopShop</title>
 
-                    .login-container {
-                        background: white;
-                        padding: 40px;
-                        border-radius: 12px;
-                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-                        width: 350px;
-                    }
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap"
+                rel="stylesheet">
 
-                    h2 {
-                        text-align: center;
-                        margin-bottom: 20px;
-                        color: #333;
-                    }
+            <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
 
-                    input[type="text"],
-                    input[type="password"] {
-                        width: 100%;
-                        padding: 12px 10px;
-                        margin: 10px 0;
-                        border: 1px solid #ccc;
-                        border-radius: 6px;
-                    }
+            <link href="/client/css/bootstrap.min.css" rel="stylesheet">
+            <link href="/client/css/style.css" rel="stylesheet">
+        </head>
 
-                    button {
-                        width: 100%;
-                        padding: 12px;
-                        background-color: #667eea;
-                        color: white;
-                        border: none;
-                        border-radius: 6px;
-                        font-size: 16px;
-                        cursor: pointer;
-                    }
+        <body class="bg-light d-flex align-items-center" style="min-height: 100vh;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow-sm border-0 rounded p-4">
+                            <div class="card-header bg-white border-0 text-center py-3">
+                                <h2 class="text-primary display-6 mb-0">LapTopShop</h2>
+                                <p class="text-muted mt-2">Đăng nhập để tiếp tục</p>
+                            </div>
+                            <div class="card-body">
+                                <form method="post" action="/login">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
 
-                    button:hover {
-                        background-color: #5a67d8;
-                    }
+                                    <div class="form-floating mb-4">
+                                        <input class="form-control" id="inputUsername" type="text" name="username"
+                                            placeholder="Tên đăng nhập" required />
+                                        <label for="inputUsername"><i class="fas fa-user me-2 text-primary"></i>Tên đăng
+                                            nhập</label>
+                                    </div>
 
-                    .text-center {
-                        text-align: center;
-                    }
+                                    <div class="form-floating mb-4">
+                                        <input class="form-control" id="inputPassword" type="password" name="password"
+                                            placeholder="Mật khẩu" required />
+                                        <label for="inputPassword"><i class="fas fa-lock me-2 text-primary"></i>Mật
+                                            khẩu</label>
+                                    </div>
 
-                    .mt-3 {
-                        margin-top: 1rem;
-                    }
+                                    <c:if test="${param.error != null}">
+                                        <div class="alert alert-danger py-2 small" role="alert">
+                                            <i class="fas fa-exclamation-circle me-1"></i> Sai tên đăng nhập hoặc mật
+                                            khẩu.
+                                        </div>
+                                    </c:if>
 
-                    a {
-                        color: #667eea;
-                        text-decoration: none;
-                    }
-
-                    a:hover {
-                        text-decoration: underline;
-                    }
-                </style>
-            </head>
-
-            <body>
-                <div class="login-container">
-                    <h2>Đăng nhập</h2>
-                    <form method="post" action="/login">
-                        <input type="text" name="username" placeholder="Tên đăng nhập" required />
-                        <input type="password" name="password" placeholder="Mật khẩu" required />
-                        <div>
-                            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
-
+                                    <div class="d-flex align-items-center justify-content-between mt-4">
+                                        <a class="small text-primary text-decoration-none"
+                                            href="<%=request.getContextPath() %>/forgotPassword">Quên mật khẩu?</a>
+                                        <button class="btn btn-primary rounded-pill px-4 py-2 text-white"
+                                            type="submit">Đăng nhập</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="card-footer bg-white border-0 text-center py-3 mt-2">
+                                <div class="small">
+                                    <span class="text-muted">Chưa có tài khoản?</span>
+                                    <a href="<%=request.getContextPath() %>/register"
+                                        class="text-primary fw-bold text-decoration-none">Đăng ký ngay</a>
+                                </div>
+                            </div>
                         </div>
-
-                        <c:if test="${param.error != null}">
-                            <div class="my-2" style="color: red;">Invalid email or password.</div>
-                        </c:if>
-
-                        <button type="submit">Đăng nhập</button>
-
-                    </form>
-
-                    <div class="text-center mt-3">
-                        <span>Bạn chưa có tài khoản? </span>
-                        <a href="<%=request.getContextPath() %>/register">Đăng ký ngay</a>
-
-                    </div>
-                    <div class="text-center mt-3">
-                        <span>Quên mật khẩu? </span>
-                        <a href="<%=request.getContextPath() %>/forgotPassword">Lấy lại mật khẩu</a>
                     </div>
                 </div>
-            </body>
+            </div>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        </body>
 
-            </html>
+        </html>

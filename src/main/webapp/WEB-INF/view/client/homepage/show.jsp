@@ -6,16 +6,6 @@
 
             <head>
                 <style>
-                    /* CSS Fix cho Pagination - Phù hợp với LapTopShop */
-                    .pagination {
-                        display: flex !important;
-                        padding-left: 0 !important;
-                        list-style: none !important;
-                        border-radius: 8px !important;
-                        margin: 20px 0 !important;
-                        justify-content: center !important;
-                    }
-
                     .page-item {
                         display: inline-block !important;
                         margin: 0 2px !important;
@@ -240,39 +230,37 @@
                         </div>
                     </div>
                 </div>
-                <ul class="pagination justify-content-center" style="display: flex; list-style: none; padding: 0;">
-                    <!-- Nút Previous -->
-                    <c:if test="${currentPage > 1}">
-                        <li class="page-item" style="display: inline-block;">
-                            <a class="page-link" href="?pageNo=${currentPage - 1}"
-                                style="padding: 0.5rem 0.75rem; border: 1px solid #dee2e6; text-decoration: none; background: white; color: #007bff;">Previous</a>
-                        </li>
-                    </c:if>
+                <!-- phân trang -->
+                <div class="col-12 mt-5 d-flex justify-content-center ">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center mb-0">
+                            <c:if test="${currentPage > 1}">
+                                <li class="page-item">
+                                    <a class="page-link rounded-start" href="?pageNo=${currentPage - 1}"
+                                        aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                            </c:if>
 
-                    <!-- Các số trang -->
-                    <c:forEach var="i" begin="1" end="${totalPages}">
-                        <li class="page-item ${currentPage == i ? 'active' : ''}" style="display: inline-block;">
-                            <a class="page-link"
-                                href="?${not empty keyword ? 'keyword='.concat(keyword).concat('&') : ''}pageNo=${i}"
-                                style="padding: 0.5rem 0.75rem; border: 1px solid #dee2e6; text-decoration: none; margin-left: -1px; ${currentPage == i ? 'background: #007bff; color: white;' : 'background: white; color: #007bff;'}">${i}</a>
-                        </li>
-                    </c:forEach>
+                            <c:forEach var="i" begin="1" end="${totalPages}">
+                                <li class="page-item ${currentPage == i ? 'active' : ''}">
+                                    <a class="page-link"
+                                        href="?${not empty keyword ? 'keyword='.concat(keyword).concat('&') : ''}pageNo=${i}">${i}</a>
+                                </li>
+                            </c:forEach>
 
-                    <!-- Nút Next -->
-                    <c:if test="${currentPage < totalPages}">
-                        <li class="page-item" style="display: inline-block;">
-                            <a class="page-link" href="?pageNo=${currentPage + 1}"
-                                style="padding: 0.5rem 0.75rem; border: 1px solid #dee2e6; text-decoration: none; background: white; color: #007bff;">Next</a>
-                        </li>
-                    </c:if>
-                </ul>
-
-
-
-                <!-- Fruits Shop End-->
-
-
-
+                            <c:if test="${currentPage < totalPages}">
+                                <li class="page-item">
+                                    <a class="page-link rounded-end" href="?pageNo=${currentPage + 1}"
+                                        aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            </c:if>
+                        </ul>
+                    </nav>
+                </div>
 
                 <!-- Featurs Section Start -->
                 <jsp:include page="../layout/feature.jsp" />
